@@ -404,6 +404,12 @@
       const cm = raiz.querySelector('[data-comanda]'); if (cm) alVer(cm, () => cm.classList.add('imprime'));
       raiz.querySelectorAll('.foto').forEach((f) => { f.classList.add('trama'); alVer(f, () => { f.classList.add('llena'); setTimeout(() => f.classList.remove('trama', 'llena'), 1500); }); });
     }
+    /* sin cursor, el color y el acercamiento llegan al entrar en pantalla; se quitan al salir del todo para que se repitan */
+    if (window.matchMedia('(hover: none)').matches) {
+      const viva = new IntersectionObserver((es) => es.forEach((v) => { if (v.intersectionRatio >= 0.6) v.target.classList.add('viva'); else if (!v.isIntersecting) v.target.classList.remove('viva'); }), { threshold: [0, 0.6], rootMargin: '-54px 0px -8% 0px' });
+      raiz.querySelectorAll('.tecnologias, .ficha .foto').forEach((el) => viva.observe(el));
+      fin.push(() => viva.disconnect());
+    }
     raiz.querySelectorAll('[data-copiar]').forEach((b) => { const o = b.textContent; oir(b, 'click', async () => { let ok = true; try { await navigator.clipboard.writeText(b.dataset.copiar); } catch (err) { ok = false; } b.textContent = ok ? 'Correo copiado' : 'Selecciónalo y cópialo'; setTimeout(() => { b.textContent = o; }, 2200); }); });
 
     /* enlaces internos: recorre la página desde donde estés hasta la sección, hacia arriba o hacia abajo.

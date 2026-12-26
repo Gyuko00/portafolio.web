@@ -9,10 +9,10 @@ interface Props {
 
 <ul class="tecnologias">
   {
-    Astro.props.lista.map((nombre) => {
+    Astro.props.lista.map((nombre, indice) => {
       const color = colores[nombre];
       return (
-        <li style={color && `--marca:${color.fondo};--sobre-marca:${color.tinta}`}>
+        <li style={`--i:${indice}${color ? `;--marca:${color.fondo};--sobre-marca:${color.tinta}` : ""}`}>
           <Icono nombre={nombre} />
           {nombre}
         </li>

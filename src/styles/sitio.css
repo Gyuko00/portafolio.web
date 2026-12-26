@@ -123,6 +123,15 @@
   .tecnologias li:hover .icono { transform: translateY(-2px) rotate(-8deg) scale(1.12); }
   .ficha:hover img { transform: scale(1.05); }
 }
+/* Sin cursor: .viva la pone el script al entrar en pantalla y pinta las pastillas una tras otra */
+.tecnologias.viva li { color: var(--sobre-marca, #fff); }
+.tecnologias.viva li::before { transform: scaleX(1); transform-origin: left; }
+.tecnologias.viva li, .tecnologias.viva li::before { transition-delay: calc(var(--i, 0) * 90ms); }
+.tecnologias.viva .icono { animation: brincar 420ms cubic-bezier(0.2, 0.9, 0.25, 1) calc(var(--i, 0) * 90ms); }
+@keyframes brincar { 0%, 100% { transform: none; } 45% { transform: translateY(-4px) rotate(-8deg) scale(1.12); } }
+.foto.viva img { transform: scale(1.05); transition-duration: 1200ms; }
+/* las pastillas pintadas sobresalen del texto: se separan más */
+@media (hover: none) { .tecnologias { gap: 14px 26px; margin-inline: 9px; } }
 /* La captura entra como trama de puntos que se cierra */
 .foto.trama { -webkit-mask: radial-gradient(circle at center, #000 var(--punto), transparent calc(var(--punto) + 0.6px)) 0 0 / 18px 18px; mask: radial-gradient(circle at center, #000 var(--punto), transparent calc(var(--punto) + 0.6px)) 0 0 / 18px 18px; --punto: 2px; }
 .foto.trama.llena { --punto: 14px; transition: --punto 1300ms cubic-bezier(0.3, 0, 0.3, 1); }
@@ -196,5 +205,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cartel *, .cartel *::before { animation: none !important; transition: none !important; }
-  .cartel .ficha:hover img, .cartel .tecnologias li:hover .icono { transform: none; }
+  .cartel .ficha:hover img, .cartel .tecnologias li:hover .icono, .cartel .foto.viva img { transform: none; }
 }
