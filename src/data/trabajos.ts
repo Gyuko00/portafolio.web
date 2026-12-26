@@ -6,7 +6,7 @@ export const trabajos = [
   },
   {
     lugar: "Avatelco Legal Tech",
-    cargo: "Analista de seguridad de la información y desarrollador full stack jr., desde enero de 2024.",
+    cargo: "Analista de seguridad de la información y desarrollador full stack jr., de enero de 2024 a junio de 2025.",
   },
   { lugar: "Tulum Mexican Grill", cargo: "Bartender, de agosto a diciembre de 2023." },
   {
