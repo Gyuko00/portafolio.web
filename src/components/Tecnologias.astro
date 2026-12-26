@@ -1,4 +1,5 @@
 ---
+import { colores } from "../data/colores";
 import Icono from "./Icono.astro";
 
 interface Props {
@@ -8,11 +9,14 @@ interface Props {
 
 <ul class="tecnologias">
   {
-    Astro.props.lista.map((nombre) => (
-      <li>
-        <Icono nombre={nombre} />
-        {nombre}
-      </li>
-    ))
+    Astro.props.lista.map((nombre) => {
+      const color = colores[nombre];
+      return (
+        <li style={color && `--marca:${color.fondo};--sobre-marca:${color.tinta}`}>
+          <Icono nombre={nombre} />
+          {nombre}
+        </li>
+      );
+    })
   }
 </ul>
