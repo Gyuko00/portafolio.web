@@ -1,0 +1,30 @@
+---
+import Icono from "./Icono.astro";
+import { herramientas } from "../data/herramientas";
+
+const lista = new Intl.ListFormat("es", { type: "conjunction" });
+---
+
+<section class="huerta" id="huerta" data-menu="#fde6ec #3d0b1e">
+  <canvas class="campo" data-cultivo aria-hidden="true"></canvas>
+  <div class="ancho">
+    <h2 class="rotulo">La huerta</h2>
+    <p class="intro">Cada semilla es una herramienta. <span class="con-raton">Pásale la regadera y crece</span><span class="con-dedo">Desliza el dedo de lado para regarla y crece</span> según en cuántos de estos cuatro proyectos la usé.</p>
+    <div class="surco" role="group" aria-label="Herramientas">
+      {herramientas.map(({ nombre, planta, en }) => (
+        <button
+          type="button"
+          class="mata"
+          data-planta={planta}
+          data-usos={en.length}
+          data-en={lista.format(en)}
+          aria-pressed="false"
+        >
+          <span><Icono nombre={nombre} />{nombre}</span>
+        </button>
+      ))}
+    </div>
+    <p class="cosecha" data-cosecha aria-live="polite">Hay once semillas por regar.</p>
+  </div>
+  <canvas class="regadera" data-regadera aria-hidden="true"></canvas>
+</section>

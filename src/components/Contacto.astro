@@ -1,0 +1,41 @@
+---
+import Icono from "./Icono.astro";
+
+const correo = "josuehernandezorro147@gmail.com";
+const redes = [
+  { nombre: "LinkedIn", url: "https://www.linkedin.com/in/josue-hernandez-5788391ab/" },
+  { nombre: "GitHub", url: "https://github.com/Gyuko00" },
+  { nombre: "Instagram", url: "https://www.instagram.com/f0ks._7/" },
+  { nombre: "Discord", url: "https://discord.com/users/416203721219899393" },
+];
+---
+
+<footer class="contacto" id="contacto" data-menu="#0f5b44 #ffe3ea">
+  <canvas class="borde" data-pasto data-color="#0f5b44" aria-hidden="true"></canvas>
+  <div class="ancho">
+    <div class="invita">
+      <h2 class="rotulo">¿Tienes un proyecto, una vacante o una pregunta?</h2>
+      <div class="buzon">
+        <a class="correo" href={`mailto:${correo}`}>{correo}</a>
+        <button type="button" class="boton" data-copiar={correo}>Copiar correo</button>
+      </div>
+    </div>
+    <ul class="redes">
+      {
+        redes.map(({ nombre, url }) => (
+          <li>
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              <Icono nombre={nombre} />
+              {nombre}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="cierre">
+      <p>Hecho en Bucaramanga<span data-hora></span>.</p>
+      <a class="enlace" href="#inicio">Volver arriba</a>
+    </div>
+  </div>
+  <canvas class="hojarasca" data-hojarasca aria-hidden="true"></canvas>
+</footer>

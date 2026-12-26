@@ -1,0 +1,28 @@
+---
+import Comanda from "./Comanda.astro";
+import { trabajos } from "../data/trabajos";
+---
+
+<section class="oficios" id="experiencia" data-menu="#0f5b44 #ffe3ea">
+  <div class="ancho">
+    <h2 class="rotulo">Cinco trabajos hasta aquí</h2>
+    <ol class="lista">
+      {trabajos.map(({ lugar, cargo }, i) => (
+        <li>
+          <button type="button" data-oficio aria-expanded={i === 0 ? "true" : "false"}>
+            {lugar}
+          </button>
+          <div class="detalle">
+            <div>
+              <p>{cargo}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="pedido">
+      <p class="rotulo">De la barra me quedó anotar bien el pedido y sacarlo completo</p>
+      <Comanda />
+    </div>
+  </div>
+</section>

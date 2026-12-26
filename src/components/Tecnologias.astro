@@ -1,0 +1,18 @@
+---
+import Icono from "./Icono.astro";
+
+interface Props {
+  lista: string[];
+}
+---
+
+<ul class="tecnologias">
+  {
+    Astro.props.lista.map((nombre) => (
+      <li>
+        <Icono nombre={nombre} />
+        {nombre}
+      </li>
+    ))
+  }
+</ul>

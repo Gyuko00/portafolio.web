@@ -1,0 +1,16 @@
+---
+import { iconos } from "../data/iconos";
+
+interface Props {
+  nombre: string;
+}
+const icono = iconos[Astro.props.nombre];
+---
+
+{
+  icono && (
+    <svg class="icono" viewBox={icono.caja ?? "0 0 24 24"} aria-hidden="true">
+      <path fill="currentColor" d={icono.d} />
+    </svg>
+  )
+}

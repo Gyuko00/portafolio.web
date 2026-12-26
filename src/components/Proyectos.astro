@@ -1,0 +1,32 @@
+---
+import Tecnologias from "./Tecnologias.astro";
+import { proyectos } from "../data/proyectos";
+---
+
+<section class="obra" id="proyectos" data-menu="#fde6ec #3d0b1e">
+  <div class="toldo" aria-hidden="true">{Array.from({ length: 14 }, () => <span />)}</div>
+  <div class="ancho">
+    <h2 class="rotulo">Lo que he construido</h2>
+    <div class="fichas">
+      {
+        proyectos.map(({ nombre, imagen, alt, texto, tecnologias, codigo }) => (
+          <article class="ficha">
+            <div class="foto">
+              <img src={imagen} alt={alt} />
+            </div>
+            <h3>{nombre}</h3>
+            <p>{texto}</p>
+            <div>
+              <Tecnologias lista={tecnologias} />
+              {codigo && (
+                <a class="boton" href={codigo} target="_blank" rel="noopener noreferrer">
+                  Ver el código
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
