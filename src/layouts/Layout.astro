@@ -3,8 +3,6 @@ import "@fontsource/young-serif";
 import "@fontsource-variable/handjet";
 import "@fontsource-variable/familjen-grotesk";
 import "../styles/sitio.css";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { redes } from "../data/redes";
 import { herramientas } from "../data/herramientas";
 
@@ -21,12 +19,12 @@ const autor = "Josué Hernández";
 const absoluta = (ruta: string) => new URL(ruta, Astro.site).href;
 const canonica = absoluta(Astro.url.pathname);
 
-// Solo se enlazan las imágenes que ya estén en public/, para no publicar URL rotas.
-const enPublic = (archivo: string) => existsSync(join(process.cwd(), "public", archivo));
-const imagenOg = ["og.png", "og.jpg"].find(enPublic);
-const tipoOg = imagenOg?.endsWith(".png") ? "image/png" : "image/jpeg";
-const altOg = "Josué Hernández, desarrollador full stack en Bucaramanga";
-const iconoApple = enPublic("apple-touch-icon.png");
+const altOg =
+  "Josué Hernández, desarrollador full stack en Bucaramanga. Paisaje de píxeles con un guayacán amarillo al atardecer.";
+const imagenesOg = [
+  { ruta: "/og/og-1200x630.png", ancho: "1200", alto: "630" },
+  { ruta: "/og/og-1200x1200.png", ancho: "1200", alto: "1200" },
+];
 
 // Datos estructurados. Discord no va en sameAs.
 const inicio = absoluta("/");
@@ -78,25 +76,28 @@ const jsonLd = JSON.stringify({
     {indexar && <meta property="og:url" content={canonica} />}
     <meta property="og:site_name" content={autor} />
     <meta property="og:locale" content="es_CO" />
-    <meta name="twitter:card" content={imagenOg ? "summary_large_image" : "summary"} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {
-      imagenOg && (
+      imagenesOg.map(({ ruta, ancho, alto }) => (
         <>
-          <meta property="og:image" content={absoluta(`/${imagenOg}`)} />
-          <meta property="og:image:type" content={tipoOg} />
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
+          <meta property="og:image" content={absoluta(ruta)} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content={ancho} />
+          <meta property="og:image:height" content={alto} />
           <meta property="og:image:alt" content={altOg} />
-          <meta name="twitter:image" content={absoluta(`/${imagenOg}`)} />
-          <meta name="twitter:image:alt" content={altOg} />
         </>
-      )
+      ))
     }
-    {iconoApple && <link rel="apple-touch-icon" href="/apple-touch-icon.png" />}
+    <meta name="twitter:image" content={absoluta("/og/og-1600x900.png")} />
+    <meta name="twitter:image:alt" content={altOg} />
     {indexar && <script type="application/ld+json" is:inline set:html={jsonLd} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>

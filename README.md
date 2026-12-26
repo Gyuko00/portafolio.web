@@ -63,4 +63,5 @@ El repositorio está conectado a Netlify: cada push a `main` publica el sitio. E
 
 - `src/layouts/Layout.astro`: título, descripción, canonical, Open Graph y datos estructurados.
 - `src/pages/robots.txt.ts` y `src/pages/sitemap.xml.ts`: se generan en cada build con el dominio que da Netlify (`URL`).
-- `public/og.png` (1200 × 630) y `public/apple-touch-icon.png` (180 × 180): sus etiquetas se añaden solas cuando el archivo existe.
+- `public/og/`: imágenes para compartir. La de 1200 × 630 es la principal, la cuadrada es la alternativa y la de 1600 × 900 es para X.
+- `public/favicon.*`, `public/icon-*.png` y `public/site.webmanifest`: íconos del sitio.
