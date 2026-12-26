@@ -16,7 +16,7 @@ export const proyectos: {
     ancho: 1040,
     alto: 806,
     alt: "Inicio del marketplace del IMEBU: buscador, categorías y el título Impulsa tu negocio, descubre lo local",
-    texto: "El marketplace del IMEBU pasa de WordPress a una plataforma propia. Trabajo en la reconstrucción con un equipo.",
+    texto: "El marketplace del IMEBU pasa de WordPress a una plataforma propia. Trabajé en la reconstrucción con un equipo.",
     tecnologias: ["NestJS", "Next.js", "MySQL"],
   },
   {

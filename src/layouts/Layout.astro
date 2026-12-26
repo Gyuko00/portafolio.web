@@ -54,7 +54,6 @@ const jsonLd = JSON.stringify({
       },
       sameAs: redes.filter(({ nombre }) => nombre !== "Discord").map(({ url }) => url),
       knowsAbout: herramientas.map(({ nombre }) => nombre),
-      worksFor: { "@type": "Organization", name: "IMEBU" },
     },
   ],
 }).replace(/</g, "\\u003c");

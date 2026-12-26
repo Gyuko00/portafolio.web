@@ -2,7 +2,7 @@ export const trabajos = [
   {
     lugar: "IMEBU",
     cargo:
-      "Desarrollador, actualmente. Reconstruyo el marketplace de Bucaramanga y un sistema interno de inventario.",
+      "Desarrollador durante 2026. Trabajé en la reconstrucción del marketplace de Bucaramanga y en un sistema interno de inventario.",
   },
   {
     lugar: "Avatelco Legal Tech",
