@@ -1,27 +1,36 @@
-<div class="comanda" data-comanda>
-  <div class="papel">
-    <h3>Comanda</h3>
-    <p class="mesa">Mesa: tu proyecto</p>
-    <ul>
-      <li>
-        <span>1</span>
-        <span>
-          <strong>Código limpio</strong> y escalable, con buenas prácticas
-        </span>
-      </li>
-      <li>
-        <span>1</span>
-        <span>
-          <strong>Entregas puntuales</strong>, con metodologías ágiles
-        </span>
-      </li>
-      <li>
-        <span>1</span>
-        <span>
-          <strong>Comunicación clara</strong> y trabajo en equipo
-        </span>
-      </li>
-    </ul>
-    <p class="atiende">Atiende: Josué</p>
+<div class="caja">
+  <div class="comanda" data-comanda data-estado="lista">
+    <div class="saldada">
+      <p>Cuenta saldada. El próximo pedido puede ser tu proyecto.</p>
+      <a class="enlace" href="#contacto">Escribirme</a>
+    </div>
+    <div class="papel">
+      <h3>Comanda</h3>
+      <p class="mesa">Mesa: tu proyecto</p>
+      <ul>
+        <li>
+          <span>1</span>
+          <span>
+            <strong>Código limpio</strong> y escalable, con buenas prácticas
+          </span>
+        </li>
+        <li>
+          <span>1</span>
+          <span>
+            <strong>Entregas puntuales</strong>, con metodologías ágiles
+          </span>
+        </li>
+        <li>
+          <span>1</span>
+          <span>
+            <strong>Comunicación clara</strong> y trabajo en equipo
+          </span>
+        </li>
+      </ul>
+      <p class="atiende">Atiende: Josué</p>
+      <span class="sello" aria-hidden="true">Pagado</span>
+    </div>
   </div>
+  <button type="button" class="boton" data-pagar hidden>Pagar la cuenta</button>
+  <p class="oculto" role="status" data-aviso></p>
 </div>

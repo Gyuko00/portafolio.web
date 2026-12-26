@@ -378,6 +378,28 @@
     return { cv, medir, pintar, fps: 30 };
   }
 
+  /* ---------- Comanda: se imprime la primera vez que se ve y se paga con el botón ---------- */
+  function comanda(cm, quieto, oir, alVer, fin) {
+    const caja = cm.parentNode, b = caja.querySelector('[data-pagar]'), aviso = caja.querySelector('[data-aviso]'); let t = 0;
+    const poner = (estado) => { cm.dataset.estado = estado; };
+    const luego = (ms, f) => { clearTimeout(t); t = setTimeout(f, ms); };
+    const boton = (texto, ocupado) => { b.textContent = texto; if (ocupado) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); };
+    /* pedida: la pidió el visitante con el botón; la del scroll no lo bloquea ni se anuncia */
+    const imprimir = (pedida) => { boton('Pagar la cuenta', pedida); poner('imprime'); luego(2000, () => { poner('lista'); if (pedida) { boton('Pagar la cuenta', false); aviso.textContent = 'Comanda impresa'; } }); };
+    oir(b, 'click', () => {
+      if (b.getAttribute('aria-disabled') === 'true') return;
+      aviso.textContent = '';
+      const estado = cm.dataset.estado;
+      if (estado === 'vacia' || estado === 'guardada') { imprimir(true); return; }
+      /* si aún se estaba imprimiendo, el papel sale entero antes del sello */
+      poner('lista'); boton(b.textContent, true); poner('pagada');
+      luego(800, () => { poner('arranca'); luego(700, () => { poner('vacia'); boton('Imprimir otra', false); aviso.textContent = 'Cuenta pagada'; }); });
+    });
+    b.hidden = false;
+    if (!quieto()) { poner('guardada'); alVer(cm, () => { if (cm.dataset.estado === 'guardada') imprimir(false); }); }
+    fin.push(() => { clearTimeout(t); poner('lista'); boton('Pagar la cuenta', false); b.hidden = true; });
+  }
+
   /* ---------- Arranque ---------- */
   function iniciar(doc) {
     const raiz = doc.querySelector('[data-cartel]'); if (!raiz) return () => {};
@@ -400,8 +422,8 @@
     const oficios = [...raiz.querySelectorAll('[data-oficio]')];
     oficios.forEach((b) => oir(b, 'click', () => oficios.forEach((o) => o.setAttribute('aria-expanded', String(o === b && b.getAttribute('aria-expanded') !== 'true')))));
 
+    const cm = raiz.querySelector('[data-comanda]'); if (cm) comanda(cm, quieto, oir, alVer, fin);
     if (!quieto()) {
-      const cm = raiz.querySelector('[data-comanda]'); if (cm) alVer(cm, () => cm.classList.add('imprime'));
       raiz.querySelectorAll('.foto').forEach((f) => { f.classList.add('trama'); alVer(f, () => { f.classList.add('llena'); setTimeout(() => f.classList.remove('trama', 'llena'), 1500); }); });
     }
     /* sin cursor, el color y el acercamiento llegan al entrar en pantalla; se quitan al salir del todo para que se repitan */
