@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Página no encontrada | Josué Hernández"
+  description="Esta página no existe. Vuelve al inicio del portafolio de Josué Hernández."
+  indexar={false}
+>
+  <!-- No se usa Menu: sus enlaces son anclas de la portada. -->
+  <header class="menu">
+    <div class="ancho">
+      <a class="marca" href="/">Josué Hernández</a>
+      <nav aria-label="Secciones">
+        <a href="/">Inicio</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="portada" data-menu="#f5b3c6 #3d0b1e" style="min-height: 100svh">
+      <div class="ancho">
+        <h1>Página no encontrada</h1>
+        <p class="lema">Aquí no hay nada sembrado. Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+        <div class="acciones">
+          <a class="boton" href="/">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

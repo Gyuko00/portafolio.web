@@ -9,10 +9,10 @@ import { proyectos } from "../data/proyectos";
     <h2 class="rotulo">Lo que he construido</h2>
     <div class="fichas">
       {
-        proyectos.map(({ nombre, imagen, alt, texto, tecnologias, codigo }) => (
+        proyectos.map(({ nombre, imagen, ancho, alto, alt, texto, tecnologias, codigo }) => (
           <article class="ficha">
             <div class="foto">
-              <img src={imagen} alt={alt} />
+              <img src={imagen} alt={alt} width={ancho} height={alto} loading="lazy" decoding="async" />
             </div>
             <h3>{nombre}</h3>
             <p>{texto}</p>

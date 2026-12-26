@@ -56,3 +56,11 @@ Queda en `http://localhost:4321`.
 ## Publicación
 
 El repositorio está conectado a Netlify: cada push a `main` publica el sitio. El comando de build es `npm run build` y la carpeta publicada es `dist`.
+
+`netlify.toml` fija esos valores y la versión de Node.
+
+## SEO
+
+- `src/layouts/Layout.astro`: título, descripción, canonical, Open Graph y datos estructurados.
+- `src/pages/robots.txt.ts` y `src/pages/sitemap.xml.ts`: se generan en cada build con el dominio que da Netlify (`URL`).
+- `public/og.png` (1200 × 630) y `public/apple-touch-icon.png` (180 × 180): sus etiquetas se añaden solas cuando el archivo existe.

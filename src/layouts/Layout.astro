@@ -3,13 +3,63 @@ import "@fontsource/young-serif";
 import "@fontsource-variable/handjet";
 import "@fontsource-variable/familjen-grotesk";
 import "../styles/sitio.css";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { redes } from "../data/redes";
+import { herramientas } from "../data/herramientas";
 
 interface Props {
   title: string;
   description: string;
+  // false para páginas que no deben salir en buscadores (la 404).
+  indexar?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, indexar = true } = Astro.props;
+
+const autor = "Josué Hernández";
+const absoluta = (ruta: string) => new URL(ruta, Astro.site).href;
+const canonica = absoluta(Astro.url.pathname);
+
+// Solo se enlazan las imágenes que ya estén en public/, para no publicar URL rotas.
+const enPublic = (archivo: string) => existsSync(join(process.cwd(), "public", archivo));
+const imagenOg = ["og.png", "og.jpg"].find(enPublic);
+const tipoOg = imagenOg?.endsWith(".png") ? "image/png" : "image/jpeg";
+const altOg = "Josué Hernández, desarrollador full stack en Bucaramanga";
+const iconoApple = enPublic("apple-touch-icon.png");
+
+// Datos estructurados. Discord no va en sameAs.
+const inicio = absoluta("/");
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${inicio}#sitio`, url: inicio, name: autor, inLanguage: "es-CO" },
+    {
+      "@type": "ProfilePage",
+      "@id": `${inicio}#pagina`,
+      url: inicio,
+      name: title,
+      isPartOf: { "@id": `${inicio}#sitio` },
+      mainEntity: { "@id": `${inicio}#persona` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${inicio}#persona`,
+      name: autor,
+      url: inicio,
+      jobTitle: "Desarrollador full stack",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bucaramanga",
+        addressRegion: "Santander",
+        addressCountry: "CO",
+      },
+      sameAs: redes.filter(({ nombre }) => nombre !== "Discord").map(({ url }) => url),
+      knowsAbout: herramientas.map(({ nombre }) => nombre),
+      worksFor: { "@type": "Organization", name: "IMEBU" },
+    },
+  ],
+}).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -21,6 +71,31 @@ const { title, description } = Astro.props;
     <meta name="theme-color" content="#f5b3c6" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta name="author" content={autor} />
+    <meta name="robots" content={indexar ? "index, follow, max-image-preview:large" : "noindex"} />
+    {indexar && <link rel="canonical" href={canonica} />}
+    <meta property="og:type" content="website" />
+    {indexar && <meta property="og:url" content={canonica} />}
+    <meta property="og:site_name" content={autor} />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="twitter:card" content={imagenOg ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {
+      imagenOg && (
+        <>
+          <meta property="og:image" content={absoluta(`/${imagenOg}`)} />
+          <meta property="og:image:type" content={tipoOg} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={altOg} />
+          <meta name="twitter:image" content={absoluta(`/${imagenOg}`)} />
+          <meta name="twitter:image:alt" content={altOg} />
+        </>
+      )
+    }
+    {iconoApple && <link rel="apple-touch-icon" href="/apple-touch-icon.png" />}
+    {indexar && <script type="application/ld+json" is:inline set:html={jsonLd} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
